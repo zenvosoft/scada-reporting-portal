@@ -1,0 +1,24 @@
+.filters .field{margin:0}
+.history{margin:0;padding-left:1.1rem}
+.notice{padding:.75rem 1rem;border-radius:8px;margin:0 0 1rem;background:var(--warn-bg);color:var(--warn)}
+.notice.bad{background:var(--bad-bg);color:var(--bad)}
+.notice ul{margin:.25rem 0 0;padding-left:1.1rem}
+.chart{width:100%;height:220px;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 25%,#fff;border:1px solid var(--line);border-radius:6px}
+.chart path{fill:none;stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke}
+.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem}
+.section th{text-align:left;background:#eef6f8;color:var(--accent)}
+.sheet td{vertical-align:top}
+.sheet input{width:100%;min-width:7rem;margin:0}
+.sheet td.value{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.sheet tr.outside td.value{color:var(--bad)}
+.signature{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.signature div{border-top:1px solid var(--line);padding-top:.5rem}
+.notes{list-style:none;margin:0;padding:0}
+.notes li{border-top:1px solid var(--line);padding:.5rem 0}
+.notes form{display:inline;float:right}
+code{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+input[name=formula]{font-family:ui-monospace,Consolas,monospace}
+textarea[name=text],textarea[name=list]{font-family:ui-monospace,Consolas,monospace;min-height:12rem}
+.signals{columns:3 14rem;padding-left:1.1rem}
+tfoot td,tfoot th{border-top:2px solid var(--line);text-align:right}
+@media print{.noprint,.pager,.actions{display:none!important}.card{box-shadow:none;break-inside:avoid}.table-wrap{overflow:visible}}

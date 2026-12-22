@@ -1,0 +1,7 @@
+{{define "content"}}{{$i := .D}}
+<div class="page-head"><h1>Import {{datetime $i.CreatedAt}}</h1><a class="button ghost" href="/imports">All imports</a></div>
+<section class="card"><dl class="facts"><dt>Source</dt><dd>{{$i.Source}}</dd>{{if $i.File}}<dt>File</dt><dd>{{$i.File}}</dd>{{end}}<dt>By</dt><dd>{{$i.By}}</dd><dt>Rows</dt><dd>{{$i.Rows}}</dd><dt>Stored</dt><dd>{{$i.Stored}}</dd><dt>Known already</dt><dd>{{$i.Same}}</dd><dt>Rows not read</dt><dd>{{$i.Failed}}</dd>{{if not $i.From.IsZero}}<dt>Data from</dt><dd>{{datetime $i.From}} to {{datetime $i.To}}</dd>{{end}}</dl></section>
+{{if $i.Errors}}<section class="card"><h2>Errors</h2><ul>{{range $i.Errors}}<li>{{.}}</li>{{end}}</ul></section>{{end}}
+{{if $i.Unknown}}<section class="card"><h2>Signals that are not set up</h2><p>{{$i.Skipped}} values of these signals were left out. Add the signals you need and import the file again.</p><ul class="signals">{{range $i.Unknown}}<li>{{if can $ "supervisor"}}<a href="/signals/new?name={{.}}">{{.}}</a>{{else}}{{.}}{{end}}</li>{{end}}</ul></section>{{end}}
+{{if $i.Affected}}<div class="notice"><strong>Signed reports would change:</strong><ul>{{range $i.Affected}}<li><a href="/reports/{{.}}">Report {{.}}</a></li>{{end}}</ul></div>{{end}}
+{{end}}

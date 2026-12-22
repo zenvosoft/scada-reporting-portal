@@ -1,0 +1,5 @@
+{{define "content"}}
+<div class="page-head"><h1>Report forms</h1>{{if can $ "supervisor"}}<a class="button" href="/forms/new">Add report form</a>{{end}}</div>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Name</th><th>Reports since</th><th></th></tr></thead><tbody>{{range .D}}<tr><td><a href="/forms/{{.ID}}">{{.Code}}</a></td><td>{{.Name}}</td><td>{{date .Since}}</td><td>{{if not .Active}}{{badge "muted" "Not in use"}}{{end}}</td></tr>{{else}}<tr><td colspan="4" class="empty">No report forms yet.</td></tr>{{end}}</tbody></table></div>
+<p class="hint">Each form in use gets one report for every shift.</p>
+{{end}}

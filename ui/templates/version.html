@@ -1,0 +1,6 @@
+{{define "content"}}{{$v := .D}}
+<div class="page-head"><h1>{{$v.Report.Form.Code}}, revision {{$v.Revision}}</h1><a class="button ghost" href="/reports/{{$v.ReportID}}">Current report</a></div>
+<p>{{date $v.Report.Day}}, {{$v.Report.Shift}}. Signed by {{$v.SignedBy}} {{datetime $v.SignedAt}}{{if $v.ApprovedBy}}, approved by {{$v.ApprovedBy}}{{end}}. Opened again by {{$v.By}} {{datetime $v.CreatedAt}}: {{$v.Reason}}</p>
+<div class="notice">This version is no longer valid.</div>
+<div class="table-wrap sheet"><table><thead><tr><th>Section</th><th>Line</th><th class="num">Value</th><th>Unit</th><th>Target</th><th class="num">Data</th><th>Remark</th></tr></thead><tbody>{{range $v.Results}}<tr{{if .Outside}} class="outside"{{end}}><td>{{.Section}}</td><td>{{.Label}}</td><td class="value">{{if .OK}}{{.Text}}{{else}}{{.Problem}}{{end}}{{if .Corrected}} <span class="hint">entered</span>{{end}}</td><td>{{.Unit}}</td><td>{{.Target}}</td><td class="num">{{if .Formula}}{{pct .Coverage}}{{end}}</td><td>{{.Remark}}</td></tr>{{end}}</tbody></table></div>
+{{end}}

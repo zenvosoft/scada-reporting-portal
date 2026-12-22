@@ -1,0 +1,4 @@
+{{define "content"}}<section class="card"><h1>Import a file</h1>{{if not .D.Sources}}<p>Add a <a href="/imports">source</a> first.</p>{{else}}<form method="post" action="/imports/new" enctype="multipart/form-data">{{csrf $}}{{formerror .D.F}}
+{{choose .D.F "source" "Source" .D.Sources "required"}}<div class="field"><label for="file">File, up to 10 MB</label><input id="file" type="file" name="file" accept=".csv,.txt"></div>{{textarea .D.F "text" "Or paste the text"}}
+<p class="hint">You can import a file twice: known readings stay as they are, and a different value for the same time replaces the old one.</p>
+<div class="actions"><button type="submit">Import</button><a class="button ghost" href="/imports">Cancel</a></div></form>{{end}}</section>{{end}}

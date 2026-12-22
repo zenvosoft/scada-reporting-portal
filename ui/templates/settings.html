@@ -1,0 +1,5 @@
+{{define "content"}}<section class="card narrow left"><h1>Settings</h1><form method="post" action="/settings">{{csrf $}}{{formerror .D}}
+{{input .D "site" "Site, printed on the reports" "text" "required" "maxlength=100"}}{{textarea .D "shifts" "Shifts: start and name, one per line" "required"}}
+<p class="hint">Each shift lasts until the next one begins. The first one begins the production day. A report that already exists keeps its times, and the next one begins where it ends.</p>
+{{input .D "sign_hours" "Hours to sign after the end of a shift" "number" "required" "min=1" "max=168"}}{{input .D "min_coverage" "A figure needs a remark below this percentage of usable data" "number" "required" "min=0" "max=100" "step=any"}}{{input .D "flood" "Alarms within 10 minutes that count as a flood" "number" "required" "min=2" "max=1000"}}{{input .D "keep_days" "Days to keep readings, alarms and import records" "number" "required" "min=14" "max=1100"}}
+<p class="hint">Older readings are deleted for good. Signed reports stay with all their figures. Sign reports before their readings are deleted.</p><button type="submit">Save</button></form></section>{{end}}

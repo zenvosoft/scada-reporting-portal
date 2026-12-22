@@ -1,0 +1,8 @@
+{{define "content"}}<section class="card"><h1>Add signals</h1><form method="post" action="/signals/import">{{csrf $}}{{formerror .D}}
+<p>One signal per line, with commas or copied from a spreadsheet: name, kind, unit, description. Known names are changed.</p>
+<pre>FT-101.PV,rate,m³/h,Feed water
+TT-201.PV,analog,°C,Boiler temperature
+EM-1.TOTAL,meter,kWh,Energy meter
+P-101.RUN,state,,Feed pump</pre>
+<p class="hint">Kinds: analog, rate, meter, state. The unit of a rate ends with /s, /min, /h or /d. New signals get 60 minutes as the longest gap.</p>
+{{textarea .D "list" "List" "required"}}<div class="actions"><button type="submit">Save</button><a class="button ghost" href="/signals">Cancel</a></div></form></section>{{end}}

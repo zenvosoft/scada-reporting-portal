@@ -1,0 +1,18 @@
+{{define "content"}}
+<div class="page-head"><h1>Dashboard</h1><span class="hint">{{.D.Shift.Name}} shift, {{clock .D.Shift.From}} to {{clock .D.Shift.To}}</span></div>
+{{if .D.NoStart}}<section class="card"><h2>Start here</h2><ol><li>Check the shifts in the <a href="/settings">settings</a>.</li><li>Add the <a href="/signals">signals</a> you want to report.</li><li>Add a <a href="/imports">source</a>, which describes the export of your control system.</li><li>Add a <a href="/forms">report form</a> with its lines. Reports appear by themselves.</li></ol></section>{{end}}
+<div id="live" data-refresh="30">
+<div class="stats">
+<div class="stat{{if .D.Overdue}} bad{{end}}"><strong>{{len .D.Sign}}</strong><span>reports to sign{{if .D.Overdue}}, {{.D.Overdue}} overdue{{end}}</span></div>
+<div class="stat"><strong>{{len .D.Approve}}</strong><span>reports to approve</span></div>
+<div class="stat{{if .D.Changed}} warn{{end}}"><strong>{{len .D.Changed}}</strong><span><a href="/reports?status=changed">signed, but later data differs</a></span></div>
+<div class="stat{{if .D.Silent}} warn{{end}}"><strong>{{len .D.Silent}} / {{.D.Signals}}</strong><span>signals without a current reading</span></div>
+<div class="stat{{if .D.Alarms.Floods}} bad{{end}}"><strong>{{.D.Alarms.Count}}</strong><span>alarms in this shift, {{.D.Alarms.Standing}} standing</span></div>
+</div>
+{{if .D.Running}}<h2>Running shift</h2>{{template "reporttable" .D.Running}}{{end}}
+<h2>To sign</h2>{{template "reporttable" .D.Sign}}
+{{if .D.Approve}}<h2>To approve</h2>{{template "reporttable" .D.Approve}}{{end}}
+{{if .D.Failed}}<section class="card"><h2>Imports with errors, last 24 hours</h2><ul>{{range .D.Failed}}<li><a href="/imports/{{.ID}}">{{datetime .CreatedAt}} {{.Source}} {{.File}}</a>: {{.Failed}} not read</li>{{end}}</ul></section>{{end}}
+{{if .D.Silent}}<section class="card"><h2>Signals without a current reading</h2><ul class="signals">{{range .D.Silent}}<li><a href="/signals/{{.ID}}">{{.Name}}</a> <span class="hint">{{if .Last.IsZero}}never{{else}}{{ago .Last}}{{end}}</span></li>{{end}}</ul></section>{{end}}
+</div>
+{{end}}

@@ -1,0 +1,6 @@
+{{define "content"}}
+<h1>Reports</h1>
+<form class="filters" method="get" action="/reports">{{formerror .D.F}}{{choose .D.F "form" "Report form" .D.Forms}}{{choose .D.F "status" "Status" .D.Statuses}}{{input .D.F "from" "From" "date"}}{{input .D.F "to" "To" "date"}}<button type="submit">Show</button></form>
+{{template "reporttable" .D.Rows}}{{pager .D.Pager}}
+<p class="hint">Reports are made by themselves when a shift begins. The day is the date on which the first shift of the production day begins.</p>
+{{end}}

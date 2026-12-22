@@ -1,0 +1,12 @@
+{{define "content"}}
+<div class="page-head"><h1>Period</h1>{{if .D.Forms}}<div class="actions"><a class="button ghost" href="{{.D.Export}}">Export CSV</a><button type="button" class="ghost" data-print>Print</button></div>{{end}}</div>
+{{if not .D.Forms}}<p class="empty">Add a <a href="/forms">report form</a> first.</p>{{else}}
+<form class="filters noprint" method="get" action="/period">{{formerror .D.F}}{{choose .D.F "form" "Report form" .D.Forms "required"}}{{input .D.F "from" "From" "date"}}{{input .D.F "to" "To" "date"}}<button type="submit">Show</button></form>
+<div class="stats"><div class="stat"><strong>{{.D.Signed}} / {{.D.Ended}}</strong><span>ended shifts with a signed report</span></div><div class="stat"><strong>{{pct .D.Percent}}</strong><span>signed in time</span></div></div>
+{{$form := .D.Form.ID}}{{$from := .D.F.Get "from"}}{{$to := .D.F.Get "to"}}
+<div class="table-wrap"><table><thead><tr><th>Day</th><th>Shift</th><th>Status</th>{{range .D.Columns}}<th class="num"><a href="/period?form={{$form}}&amp;from={{$from}}&amp;to={{$to}}&amp;line={{.ID}}">{{.Label}}</a>{{if .Unit}}<br><span class="hint">{{.Unit}}</span>{{end}}</th>{{end}}</tr></thead>
+<tbody>{{range .D.Rows}}<tr><td><a href="/reports/{{.ID}}">{{date .Day}}</a></td><td>{{.Shift}}</td><td>{{if .Running}}{{badge "info" "Running"}}{{else}}{{badge .StatusKind .StatusText}}{{end}}</td>{{range .Cells}}<td class="num">{{if .OK}}{{.Text}}{{if .Outside}} {{badge "bad" "!"}}{{end}}{{end}}</td>{{end}}</tr>{{else}}<tr><td colspan="3" class="empty">No shifts in this period.</td></tr>{{end}}</tbody>
+{{if .D.Signed}}<tfoot><tr><th colspan="3">Sum</th>{{range .D.Columns}}<td>{{if .Count}}{{num .Sum}}{{end}}</td>{{end}}</tr><tr><th colspan="3">Average of the shifts</th>{{range .D.Columns}}<td>{{if .Count}}{{num .Average}}{{end}}</td>{{end}}</tr><tr><th colspan="3">Lowest</th>{{range .D.Columns}}<td>{{if .Count}}{{num .Low}}{{end}}</td>{{end}}</tr><tr><th colspan="3">Highest</th>{{range .D.Columns}}<td>{{if .Count}}{{num .High}}{{end}}</td>{{end}}</tr></tfoot>{{end}}</table></div>
+<p class="hint">Only signed and approved figures are shown. A sum makes sense for quantities, hours and starts, not for averages. Choose the name of a column to draw it. Signed in time = reports signed within the hours in the settings ÷ ended shifts × 100.</p>
+{{if .D.Line}}<section class="card"><h2>{{.D.Line.Label}} {{.D.Line.Unit}}</h2>{{if .D.Points}}{{bars .D.Points}}{{else}}<p class="empty">No signed figures.</p>{{end}}</section>{{end}}
+{{end}}{{end}}

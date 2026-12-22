@@ -1,0 +1,8 @@
+{{define "content"}}
+<div class="page-head"><h1>Alarms</h1><a class="button ghost" href="{{.D.Export}}">Export CSV</a></div>
+<form class="filters" method="get" action="/alarms">{{formerror .D.F}}{{input .D.F "q" "Alarm, text or priority" "search"}}{{input .D.F "from" "From" "date"}}{{input .D.F "to" "To" "date"}}<button type="submit">Show</button></form>
+<div class="stats"><div class="stat"><strong>{{.D.Summary.Count}}</strong><span>came, {{num .D.Summary.PerHour}} per hour</span></div><div class="stat"><strong>{{.D.Summary.Standing}}</strong><span>still active at the end</span></div><div class="stat{{if .D.Summary.Floods}} bad{{end}}"><strong>{{.D.Summary.Floods}}</strong><span>10 minute periods with an alarm flood</span></div><div class="stat"><strong>{{dur .D.Summary.Longest}}</strong><span>longest</span></div></div>
+<h2>Most frequent</h2>{{template "toptable" .D.Summary.Top}}
+<h2>Log</h2><div class="table-wrap"><table><thead><tr><th>Came</th><th>Alarm</th><th>Text</th><th>Priority</th><th>Acknowledged</th><th>Went</th></tr></thead><tbody>{{range .D.Rows}}<tr><td>{{date .From}} {{clock .From}}</td><td>{{.Code}}</td><td>{{.Text}}</td><td>{{.Priority}}</td><td>{{datetime .Ack}}</td><td>{{if .To.IsZero}}{{badge "bad" "active"}}{{else}}{{datetime .To}}{{end}}</td></tr>{{else}}<tr><td colspan="6" class="empty">No alarms found.</td></tr>{{end}}</tbody></table></div>{{pager .D.Pager}}
+<p class="hint">The figures and the most frequent alarms cover all alarms of the period, also when you search. This page is a record. It does not replace the alarm display of the control system.</p>
+{{end}}

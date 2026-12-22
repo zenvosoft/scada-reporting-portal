@@ -1,0 +1,8 @@
+{{define "history"}}<section class="card noprint"><h2>History</h2>
+{{if .}}<ul class="history">{{range .}}<li><span class="hint">{{datetime .CreatedAt}}</span> <strong>{{.Actor}}</strong> {{.Action}}{{if .Detail}}: {{.Detail}}{{end}}</li>{{end}}</ul>{{else}}<p class="empty">Nothing recorded yet.</p>{{end}}</section>{{end}}
+
+{{define "reporttable"}}<div class="table-wrap"><table><thead><tr><th>Day</th><th>Shift</th><th>Report</th><th>Time</th><th>Status</th><th>Signed</th><th>Approved</th></tr></thead>
+<tbody>{{range .}}<tr><td><a href="/reports/{{.ID}}">{{date .Day}}</a></td><td>{{.Shift}}</td><td>{{.Form.Code}} {{.Form.Name}}</td><td>{{clock .From}} to {{clock .To}}</td><td>{{if .Running}}{{badge "info" "Shift is running"}}{{else}}{{badge .StatusKind .StatusText}}{{end}}{{if .Overdue}} {{badge "bad" "Overdue"}}{{end}}{{if .Changed}} {{badge "warn" "Later data"}}{{end}}{{if gt .Revision 1}} <span class="hint">revision {{.Revision}}</span>{{end}}</td><td>{{if .SignedBy}}{{.SignedBy}}, {{datetime .SignedAt}}{{end}}</td><td>{{if .ApprovedBy}}{{.ApprovedBy}}, {{datetime .ApprovedAt}}{{end}}</td></tr>
+{{else}}<tr><td colspan="7" class="empty">No reports found.</td></tr>{{end}}</tbody></table></div>{{end}}
+
+{{define "toptable"}}<div class="table-wrap"><table><thead><tr><th>Alarm</th><th>Text</th><th class="num">Times</th><th class="num">Active for</th></tr></thead><tbody>{{range .}}<tr><td>{{.Code}}</td><td>{{.Text}}</td><td class="num">{{.Count}}</td><td class="num">{{dur .Time}}</td></tr>{{else}}<tr><td colspan="4" class="empty">No alarms.</td></tr>{{end}}</tbody></table></div>{{end}}
